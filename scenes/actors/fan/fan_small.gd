@@ -4,6 +4,7 @@ var is_pushing := false
 var characters: Dictionary
 
 @onready var animation_player := $AnimationPlayer as AnimationPlayer
+@onready var audio_player := $AudioStreamPlayer2D as AudioStreamPlayer2D
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("move_and_slide"):
 		characters[body.get_instance_id()] = body
+		audio_player.play()
 	# player = body as Player
 	# if not player:
 	# 	return

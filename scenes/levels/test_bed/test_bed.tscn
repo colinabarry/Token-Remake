@@ -1,98 +1,167 @@
-[gd_scene load_steps=9 format=3 uid="uid://dm2m54sow7nlk"]
+[gd_scene format=3 uid="uid://dm2m54sow7nlk"]
 
-[ext_resource type="Script" path="res://scripts/level.gd" id="1_g01te"]
+[ext_resource type="Script" uid="uid://b021wyi3mss5d" path="res://scripts/level.gd" id="1_g01te"]
 [ext_resource type="Environment" uid="uid://rpk3qeg13q8i" path="res://assets/environments/environment.tres" id="2_ut5ug"]
 [ext_resource type="TileSet" uid="uid://bkswb2jo3bdrx" path="res://assets/tilesets/level_tileset.tres" id="4_p84ac"]
 [ext_resource type="PackedScene" uid="uid://bmw35cxfmwttv" path="res://scenes/actors/spring/spring.tscn" id="9_cb2pv"]
 [ext_resource type="PackedScene" uid="uid://dslnouplskxdb" path="res://scenes/actors/level_limits/fall_limit.tscn" id="9_cst7k"]
+[ext_resource type="PackedScene" uid="uid://b874xebdbapxk" path="res://scenes/actors/characters/player/player.tscn" id="9_rfr00"]
 [ext_resource type="PackedScene" uid="uid://ddx0qcwynroif" path="res://scenes/actors/characters/enemies/enemy_basic/enemy_basic.tscn" id="10_gputf"]
 [ext_resource type="PackedScene" uid="uid://bbnautmoemh7o" path="res://scenes/actors/spike/spike.tscn" id="10_jvc1v"]
 [ext_resource type="PackedScene" uid="uid://dnmska57qgk46" path="res://scenes/actors/tokens/jump_token/jump_token.tscn" id="11_p7asw"]
 
-[node name="TestBed" type="Node"]
+[node name="TestBed" type="Node2D" unique_id=1550411674]
 script = ExtResource("1_g01te")
 level_index = 1
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=801261043]
 environment = ExtResource("2_ut5ug")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1514256880]
+visible = false
 z_index = -100
 z_as_relative = false
-offset_left = -2512.0
-offset_top = -1800.0
-offset_right = 3285.0
-offset_bottom = 2325.0
+offset_left = -2648.0
+offset_top = -1592.0
+offset_right = 3149.0
+offset_bottom = 2533.0
 color = Color(0.00392157, 0, 0.337255, 1)
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMap" parent="." unique_id=1028453326]
+z_as_relative = false
 texture_filter = 3
 tile_set = ExtResource("4_p84ac")
 format = 2
 layer_0/name = "Ground"
 layer_0/modulate = Color(0.988235, 0.823529, 0.694118, 1)
-layer_0/tile_data = PackedInt32Array(1114113, 524288, 5, 1114114, 524288, 5, 1179650, 524288, 6, 1179649, 524288, 6, 1179648, 524288, 6, 1114112, 524288, 5, 1048576, 524288, 4, 1048577, 524288, 4, 1048578, 524288, 4, 1114143, 524288, 5, 1114144, 524288, 5, 1179680, 524288, 6, 1179679, 524288, 6, 1179678, 524288, 6, 1114142, 524288, 5, 1048606, 524288, 4, 1048607, 524288, 4, 1048608, 524288, 4, 1114115, 524288, 5, 1114116, 524288, 5, 1114117, 524288, 5, 1114118, 524288, 5, 1114119, 524288, 5, 1114120, 524288, 5, 1114121, 524288, 5, 1114122, 524288, 5, 1114123, 524288, 5, 1114124, 524288, 5, 1114125, 524288, 5, 1114126, 524288, 5, 1114127, 524288, 5, 1114128, 524288, 5, 1114129, 524288, 5, 1114130, 524288, 5, 1114132, 524288, 5, 1114133, 524288, 5, 1114134, 524288, 5, 1114135, 524288, 5, 1114136, 524288, 5, 1114137, 524288, 5, 1114138, 524288, 5, 1114139, 524288, 5, 1114140, 524288, 5, 1114141, 524288, 5, 1179677, 524288, 6, 1048605, 524288, 4, 1179676, 524288, 6, 1048604, 524288, 4, 1179675, 524288, 6, 1048603, 524288, 4, 1179674, 524288, 6, 1048602, 524288, 4, 1179673, 524288, 6, 1048601, 524288, 4, 1179672, 524288, 6, 1048600, 524288, 4, 1179671, 524288, 6, 1048599, 524288, 4, 1179670, 524288, 6, 1048598, 524288, 4, 1179669, 524288, 6, 1048597, 524288, 4, 1179668, 524288, 6, 1048596, 524288, 4, 1179666, 524288, 6, 1048594, 524288, 4, 1179665, 524288, 6, 1048593, 524288, 4, 1179664, 524288, 6, 1048592, 524288, 4, 1179663, 524288, 6, 1048591, 524288, 4, 1179662, 524288, 6, 1048590, 524288, 4, 1179661, 524288, 6, 1048589, 524288, 4, 1179660, 524288, 6, 1048588, 524288, 4, 1179659, 524288, 6, 1048587, 524288, 4, 1179658, 524288, 6, 1048586, 524288, 4, 1179657, 524288, 6, 1048585, 524288, 4, 1179656, 524288, 6, 1048584, 524288, 4, 1179655, 524288, 6, 1048583, 524288, 4, 1179654, 524288, 6, 1048582, 524288, 4, 1179653, 524288, 6, 1048581, 524288, 4, 1179652, 524288, 6, 1048580, 524288, 4, 1179651, 524288, 6, 1048579, 524288, 4, 1114145, 524288, 5, 1179681, 524288, 6, 1048609, 524288, 4, 1114146, 524288, 5, 1179682, 524288, 6, 1048610, 524288, 4, 1114147, 524288, 5, 1179683, 524288, 6, 1048611, 524288, 4, 1114148, 524288, 5, 1179684, 524288, 6, 1048612, 524288, 4, 1114149, 524288, 5, 1179685, 524288, 6, 1048613, 524288, 4, 1245183, 524288, 6, 1179647, 524288, 5, 1114111, 524288, 4, 1245182, 524288, 6, 1179646, 524288, 5, 1114110, 524288, 4, 1114109, 524288, 4, 1179645, 524288, 5, 1245181, 524288, 6, 1114150, 524288, 5, 1114151, 524288, 5, 1179687, 524288, 6, 1179686, 524288, 6, 1048614, 524288, 4, 1048615, 524288, 4, 1114152, 524288, 5, 1179688, 524288, 6, 1048616, 524288, 4, 1114153, 524288, 5, 1179689, 524288, 6, 1048617, 524288, 4, 1114154, 524288, 5, 1179690, 524288, 6, 1048618, 524288, 4, 1114155, 524288, 5, 1179691, 524288, 6, 1048619, 524288, 4, 1114156, 524288, 5, 1179692, 524288, 6, 1048620, 524288, 4, 1114157, 524288, 5, 1179693, 524288, 6, 1048621, 524288, 4, 1114158, 524288, 5, 1179694, 524288, 6, 1048622, 524288, 4, 1114159, 524288, 5, 1179695, 524288, 6, 1048623, 524288, 4, 1114160, 524288, 5, 1179696, 524288, 6, 1048624, 524288, 4, 1114161, 524288, 5, 1179697, 524288, 6, 1048625, 524288, 4, 1114162, 524288, 5, 1179698, 524288, 6, 1048626, 524288, 4, 1114163, 524288, 5, 1179699, 524288, 6, 1048627, 524288, 4, 1114164, 524288, 5, 1179700, 524288, 6, 1048628, 524288, 4, 1114165, 524288, 5, 1179701, 524288, 6, 1048629, 524288, 4, 1114166, 524288, 5, 1179702, 524288, 6, 1048630, 524288, 4, 1114167, 524288, 5, 1179703, 524288, 6, 1048631, 524288, 4, 1114168, 524288, 5, 1179704, 524288, 6, 1048632, 524288, 4, 1114169, 524288, 5, 1179705, 524288, 6, 1048633, 524288, 4, 1114170, 524288, 5, 1179706, 524288, 6, 1048634, 524288, 4, 1245180, 524288, 6, 1179644, 524288, 5, 1114108, 524288, 4, 1245179, 524288, 6, 1179643, 524288, 5, 1114107, 524288, 4, 1245178, 524288, 6, 1179642, 524288, 5, 1114106, 524288, 4, 1245177, 524288, 6, 1179641, 524288, 5, 1114105, 524288, 4, 1245176, 524288, 6, 1179640, 524288, 5, 1114104, 524288, 4, 1245175, 524288, 6, 1179639, 524288, 5, 1114103, 524288, 4, 1245174, 524288, 6, 1179638, 524288, 5, 1114102, 524288, 4, 1245173, 524288, 6, 1179637, 524288, 5, 1114101, 524288, 4, 1245172, 524288, 6, 1179636, 524288, 5, 1114100, 524288, 4, 1245171, 524288, 6, 1179635, 524288, 5, 1114099, 524288, 4, 1245170, 524288, 6, 1179634, 524288, 5, 1114098, 524288, 4, 1245169, 524288, 6, 1179633, 524288, 5, 1114097, 524288, 4, 1245168, 524288, 6, 1179632, 524288, 5, 1114096, 524288, 4, 1245167, 524288, 6, 1179631, 524288, 5, 1114095, 524288, 4, 1245166, 524288, 6, 1179630, 524288, 5, 1114094, 524288, 4, 1245165, 524288, 6, 1179629, 524288, 5, 1114093, 524288, 4, 1245164, 524288, 6, 1179628, 524288, 5, 1114092, 524288, 4, 1245163, 524288, 6, 1179627, 524288, 5, 1114091, 524288, 4, 1245162, 524288, 6, 1179626, 524288, 5, 1114090, 524288, 4, 1245161, 524288, 6, 1179625, 524288, 5, 1114089, 524288, 4, 1245160, 524288, 6, 1179624, 524288, 5, 1114088, 524288, 4, 1245159, 524288, 6, 1179623, 524288, 5, 1114087, 524288, 4, 1245158, 524288, 6, 1179622, 524288, 5, 1114086, 524288, 4, 1245157, 524288, 6, 1179621, 524288, 5, 1114085, 524288, 4, 1245156, 524288, 6, 1179620, 524288, 5, 1114084, 524288, 4, 1245155, 524288, 6, 1179619, 524288, 5, 1114083, 524288, 4, 1245154, 524288, 6, 1179618, 524288, 5, 1114082, 524288, 4, 1179605, 524288, 5, 1179606, 524288, 5, 1179607, 524288, 5, 1179608, 524288, 5, 1179609, 524288, 5, 1179610, 524288, 5, 1179611, 524288, 5, 1179612, 524288, 5, 1179613, 524288, 5, 1179614, 524288, 5, 1179615, 524288, 5, 1179616, 524288, 5, 1179617, 524288, 5, 1245153, 524288, 6, 1114081, 524288, 4, 1245152, 524288, 6, 1114080, 524288, 4, 1245151, 524288, 6, 1114079, 524288, 4, 1245150, 524288, 6, 1114078, 524288, 4, 1245149, 524288, 6, 1114077, 524288, 4, 1245148, 524288, 6, 1114076, 524288, 4, 1245147, 524288, 6, 1114075, 524288, 4, 1245146, 524288, 6, 1114074, 524288, 4, 1245145, 524288, 6, 1114073, 524288, 4, 1245144, 524288, 6, 1114072, 524288, 4, 1245143, 524288, 6, 1114071, 524288, 4, 1245142, 524288, 6, 1114070, 524288, 4, 1245141, 524288, 6, 1114069, 524288, 4, 1245140, 458752, 6, 1179604, 458752, 5, 1114068, 458752, 4, 1048595, 524288, 4, 1114131, 524288, 5, 1179667, 524288, 6, 1114171, 589824, 5, 1179707, 589824, 6, 1048635, 589824, 4, 1048648, 720896, 16, 1048649, 720896, 16, 1048650, 720896, 16, 1048651, 786432, 16, 1048646, 655360, 16, 1048647, 720896, 16, 786481, 655360, 16, 786482, 720896, 16, 786483, 786432, 16, 589867, 655360, 16, 589868, 720896, 16, 589869, 786432, 16, 589860, 786432, 16, 589859, 720896, 16, 589858, 655360, 16, 196648, 851968, 16, 196653, 851968, 16, 196658, 851968, 16, 196663, 851968, 16, 524352, 851968, 16, 655407, 851968, 16, 458782, 786432, 16, 458781, 720896, 16, 458780, 655360, 16, 852022, 851968, 16, 262176, 655360, 16, 262177, 720896, 16, 262178, 786432, 16, 196656, 2, 65536, 196671, 2, 65536, 852028, 2, 65536)
+layer_0/tile_data = PackedInt32Array(1114113, 524288, 5, 1114114, 524288, 5, 1179650, 524288, 6, 1179649, 524288, 6, 1179648, 524288, 6, 1114112, 524288, 5, 1048576, 524288, 4, 1048577, 524288, 4, 1048578, 524288, 4, 1114143, 524288, 5, 1114144, 524288, 5, 1179680, 524288, 6, 1179679, 524288, 6, 1179678, 524288, 6, 1114142, 524288, 5, 1048606, 524288, 4, 1048607, 524288, 4, 1048608, 524288, 4, 1114115, 524288, 5, 1114116, 524288, 5, 1114117, 524288, 5, 1114118, 524288, 5, 1114119, 524288, 5, 1114120, 524288, 5, 1114121, 524288, 5, 1114122, 524288, 5, 1114123, 524288, 5, 1114124, 524288, 5, 1114125, 524288, 5, 1114126, 524288, 5, 1114127, 524288, 5, 1114128, 524288, 5, 1114129, 524288, 5, 1114130, 524288, 5, 1114132, 524288, 5, 1114133, 524288, 5, 1114134, 524288, 5, 1114135, 524288, 5, 1114136, 524288, 5, 1114137, 524288, 5, 1114138, 524288, 5, 1114139, 524288, 5, 1114140, 524288, 5, 1114141, 524288, 5, 1179677, 524288, 6, 1048605, 524288, 4, 1179676, 524288, 6, 1048604, 524288, 4, 1179675, 524288, 6, 1048603, 524288, 4, 1179674, 524288, 6, 1048602, 524288, 4, 1179673, 524288, 6, 1048601, 524288, 4, 1179672, 524288, 6, 1048600, 524288, 4, 1179671, 524288, 6, 1048599, 524288, 4, 1179670, 524288, 6, 1048598, 524288, 4, 1179669, 524288, 6, 1048597, 524288, 4, 1179668, 524288, 6, 1048596, 524288, 4, 1179666, 524288, 6, 1048594, 524288, 4, 1179665, 524288, 6, 1048593, 524288, 4, 1179664, 524288, 6, 1048592, 524288, 4, 1179663, 524288, 6, 1048591, 524288, 4, 1179662, 524288, 6, 1048590, 524288, 4, 1179661, 524288, 6, 1048589, 524288, 4, 1179660, 524288, 6, 1048588, 524288, 4, 1179659, 524288, 6, 1048587, 524288, 4, 1179658, 524288, 6, 1048586, 524288, 4, 1179657, 524288, 6, 1048585, 524288, 4, 1179656, 524288, 6, 1048584, 524288, 4, 1179655, 524288, 6, 1048583, 524288, 4, 1179654, 524288, 6, 1048582, 524288, 4, 1179653, 524288, 6, 1048581, 524288, 4, 1179652, 524288, 6, 1048580, 524288, 4, 1179651, 524288, 6, 1048579, 524288, 4, 1114145, 524288, 5, 1179681, 524288, 6, 1048609, 524288, 4, 1114146, 524288, 5, 1179682, 524288, 6, 1048610, 524288, 4, 1114147, 524288, 5, 1179683, 524288, 6, 1048611, 524288, 4, 1114148, 524288, 5, 1179684, 524288, 6, 1048612, 524288, 4, 1114149, 524288, 5, 1179685, 524288, 6, 1048613, 524288, 4, 1245183, 524288, 6, 1179647, 524288, 5, 1114111, 524288, 4, 1245182, 524288, 6, 1179646, 524288, 5, 1114110, 524288, 4, 1114109, 524288, 4, 1179645, 524288, 5, 1245181, 524288, 6, 1114150, 524288, 5, 1114151, 524288, 5, 1179687, 524288, 6, 1179686, 524288, 6, 1048614, 524288, 4, 1048615, 524288, 4, 1114152, 524288, 5, 1179688, 524288, 6, 1048616, 524288, 4, 1114153, 524288, 5, 1179689, 524288, 6, 1048617, 524288, 4, 1114154, 524288, 5, 1179690, 524288, 6, 1048618, 524288, 4, 1114155, 524288, 5, 1179691, 524288, 6, 1048619, 524288, 4, 1114156, 524288, 5, 1179692, 524288, 6, 1048620, 524288, 4, 1114157, 524288, 5, 1179693, 524288, 6, 1048621, 524288, 4, 1114158, 524288, 5, 1179694, 524288, 6, 1048622, 524288, 4, 1114159, 524288, 5, 1179695, 524288, 6, 1048623, 524288, 4, 1114160, 524288, 5, 1179696, 524288, 6, 1048624, 524288, 4, 1114161, 524288, 5, 1179697, 524288, 6, 1048625, 524288, 4, 1114162, 524288, 5, 1179698, 524288, 6, 1048626, 524288, 4, 1114163, 524288, 5, 1179699, 524288, 6, 1048627, 524288, 4, 1114164, 524288, 5, 1179700, 524288, 6, 1048628, 524288, 4, 1114165, 524288, 5, 1179701, 524288, 6, 1048629, 524288, 4, 1114166, 524288, 5, 1179702, 524288, 6, 1048630, 524288, 4, 1114167, 524288, 5, 1179703, 524288, 6, 1048631, 524288, 4, 1114168, 524288, 5, 1179704, 524288, 6, 1048632, 524288, 4, 1114169, 524288, 5, 1179705, 524288, 6, 1048633, 524288, 4, 1114170, 524288, 5, 1179706, 524288, 6, 1048634, 524288, 4, 1245180, 524288, 6, 1179644, 524288, 5, 1114108, 524288, 4, 1245179, 524288, 6, 1179643, 524288, 5, 1114107, 524288, 4, 1245178, 524288, 6, 1179642, 524288, 5, 1114106, 524288, 4, 1245177, 524288, 6, 1179641, 524288, 5, 1114105, 524288, 4, 1245176, 524288, 6, 1179640, 524288, 5, 1114104, 524288, 4, 1245175, 524288, 6, 1179639, 524288, 5, 1114103, 524288, 4, 1245174, 524288, 6, 1179638, 524288, 5, 1114102, 524288, 4, 1245173, 524288, 6, 1179637, 524288, 5, 1114101, 524288, 4, 1245172, 524288, 6, 1179636, 524288, 5, 1114100, 524288, 4, 1245171, 524288, 6, 1179635, 524288, 5, 1114099, 524288, 4, 1245170, 524288, 6, 1179634, 524288, 5, 1114098, 524288, 4, 1245169, 524288, 6, 1179633, 524288, 5, 1114097, 524288, 4, 1245168, 524288, 6, 1179632, 524288, 5, 1114096, 524288, 4, 1245167, 524288, 6, 1179631, 524288, 5, 1114095, 524288, 4, 1245166, 524288, 6, 1179630, 524288, 5, 1114094, 524288, 4, 1245165, 524288, 6, 1179629, 524288, 5, 1114093, 524288, 4, 1245164, 524288, 6, 1179628, 524288, 5, 1114092, 524288, 4, 1245163, 524288, 6, 1179627, 524288, 5, 1114091, 524288, 4, 1245162, 524288, 6, 1179626, 524288, 5, 1114090, 524288, 4, 1245161, 524288, 6, 1179625, 524288, 5, 1114089, 524288, 4, 1245160, 524288, 6, 1179624, 524288, 5, 1114088, 524288, 4, 1245159, 524288, 6, 1179623, 524288, 5, 1114087, 524288, 4, 1245158, 524288, 6, 1179622, 524288, 5, 1114086, 524288, 4, 1245157, 524288, 6, 1179621, 524288, 5, 1114085, 524288, 4, 1245156, 524288, 6, 1179620, 524288, 5, 1114084, 524288, 4, 1245155, 524288, 6, 1179619, 524288, 5, 1114083, 524288, 4, 1245154, 524288, 6, 1179618, 524288, 5, 1114082, 524288, 4, 1179605, 524288, 5, 1179606, 524288, 5, 1179607, 524288, 5, 1179608, 524288, 5, 1179609, 524288, 5, 1179610, 524288, 5, 1179611, 524288, 5, 1179612, 524288, 5, 1179613, 524288, 5, 1179614, 524288, 5, 1179615, 524288, 5, 1179616, 524288, 5, 1179617, 524288, 5, 1245153, 524288, 6, 1114081, 524288, 4, 1245152, 524288, 6, 1114080, 524288, 4, 1245151, 524288, 6, 1114079, 524288, 4, 1245150, 524288, 6, 1114078, 524288, 4, 1245149, 524288, 6, 1114077, 524288, 4, 1245148, 524288, 6, 1114076, 524288, 4, 1245147, 524288, 6, 1114075, 524288, 4, 1245146, 524288, 6, 1114074, 524288, 4, 1245145, 524288, 6, 1114073, 524288, 4, 1245144, 524288, 6, 1114072, 524288, 4, 1245143, 524288, 6, 1114071, 524288, 4, 1245142, 524288, 6, 1114070, 524288, 4, 1245141, 524288, 6, 1114069, 524288, 4, 1245140, 458752, 6, 1179604, 458752, 5, 1114068, 458752, 4, 1048595, 524288, 4, 1114131, 524288, 5, 1179667, 524288, 6, 1114171, 589824, 5, 1179707, 589824, 6, 1048635, 589824, 4, 1048648, 720896, 16, 1048649, 720896, 16, 1048650, 720896, 16, 1048651, 786432, 16, 1048646, 655360, 16, 1048647, 720896, 16, 786481, 655360, 16, 786482, 720896, 16, 786483, 786432, 16, 589867, 655360, 16, 589868, 720896, 16, 589869, 786432, 16, 589860, 786432, 16, 589859, 720896, 16, 589858, 655360, 16, 196648, 851968, 16, 196653, 851968, 16, 196658, 851968, 16, 196663, 851968, 16, 524352, 851968, 16, 655407, 851968, 16, 458782, 786432, 16, 458781, 720896, 16, 458780, 655360, 16, 852022, 851968, 16, 262176, 655360, 16, 262177, 720896, 16, 262178, 786432, 16, 196656, 2, 65536, 196671, 2, 65536, 852028, 2, 65536, 983065, 1, 131072, 786454, 1, 131072, 524307, 1, 131072, 196624, 1, 131072, -196595, 1, 131072, -655350, 1, 131072, -1179641, 1, 131072, -1769468, 1, 131072, -2424831, 1, 131072, -3080194, 1, 131072)
 layer_1/name = "Foreground Vegetation"
-layer_1/enabled = true
 layer_1/modulate = Color(0.788235, 1, 0.494118, 1)
-layer_1/y_sort_enabled = false
-layer_1/y_sort_origin = 0
 layer_1/z_index = 10
 layer_1/tile_data = PackedInt32Array(1048574, 1, 65536, 1048575, 1, 65536, 983040, 1, 65536, 983041, 1, 65536, 983042, 1, 65536, 983043, 1, 65536, 983044, 1, 65536, 983045, 1, 65536, 983046, 1, 65536, 983047, 1, 65536, 983048, 1, 65536, 983049, 1, 65536, 983050, 1, 65536, 983051, 1, 65536, 983052, 1, 65536, 983053, 1, 65536, 983054, 1, 65536, 983055, 1, 65536, 983056, 1, 65536, 983057, 1, 65536, 983058, 1, 65536, 983059, 1, 65536, 983060, 1, 65536, 983082, 1, 65536, 983083, 1, 65536, 983084, 1, 65536, 983085, 1, 65536, 983081, 1, 65536, 983077, 1, 65536, 983076, 1, 65536, 983075, 1, 65536, 983074, 1, 65536, 983073, 1, 65536, 983072, 1, 65536, 983086, 1, 65536, 983087, 1, 65536, 983088, 1, 65536, 983089, 1, 65536, 983090, 1, 65536, 983091, 1, 65536, 983092, 1, 65536, 983093, 1, 65536, 983094, 1, 65536, 983095, 1, 65536, 983096, 1, 65536, 1048573, 1, 65536, 1048572, 1, 65536, 1048571, 1, 65536, 1048570, 1, 65536, 1048569, 1, 65536, 1048568, 1, 65536, 983079, 1, 65536, 983080, 1, 65536)
 layer_2/name = "Background Vegetation"
-layer_2/enabled = true
 layer_2/modulate = Color(0.282353, 0.176471, 0.0666667, 1)
-layer_2/y_sort_enabled = false
-layer_2/y_sort_origin = 0
 layer_2/z_index = -10
 layer_2/tile_data = PackedInt32Array(917513, 917504, 0, 983049, 917504, 1, 917531, 983040, 0, 983067, 917504, 1, 917539, 917504, 0, 983075, 983040, 1, 917521, 983040, 0, 983057, 983040, 1, 917504, 917504, 0, 983040, 983040, 1)
 layer_3/name = "Actors"
-layer_3/enabled = true
-layer_3/modulate = Color(1, 1, 1, 1)
-layer_3/y_sort_enabled = false
-layer_3/y_sort_origin = 0
-layer_3/z_index = 0
 layer_3/tile_data = PackedInt32Array(983065, 2, 65536, 720918, 2, 65536, 393235, 2, 65536, 16, 2, 65536, -458739, 2, 65536, -983030, 2, 65536)
 
-[node name="FallLimit" parent="." instance=ExtResource("9_cst7k")]
+[node name="FallLimit" parent="." unique_id=58598049 instance=ExtResource("9_cst7k")]
 position = Vector2(-704, 304)
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=1440960605]
 
-[node name="Enemy" parent="Enemies" instance=ExtResource("10_gputf")]
+[node name="Enemy" parent="Enemies" unique_id=1512741305 instance=ExtResource("10_gputf")]
 position = Vector2(312, 192)
 is_hopper = true
 
-[node name="Enemy2" parent="Enemies" instance=ExtResource("10_gputf")]
+[node name="Enemy2" parent="Enemies" unique_id=1958124320 instance=ExtResource("10_gputf")]
 position = Vector2(648, 248)
 patrol_width = 64.0
 patrol_speed = 20.0
 
-[node name="Enemy3" parent="Enemies" instance=ExtResource("10_gputf")]
+[node name="Enemy3" parent="Enemies" unique_id=18055854 instance=ExtResource("10_gputf")]
 position = Vector2(384, 248)
 is_hopper = true
 patrol_width = 24.0
 
-[node name="Spring" parent="." instance=ExtResource("9_cb2pv")]
+[node name="Spring" parent="." unique_id=1108769110 instance=ExtResource("9_cb2pv")]
 position = Vector2(616, 248)
 
-[node name="Spike" parent="." instance=ExtResource("10_jvc1v")]
+[node name="Spike" parent="." unique_id=541390760 instance=ExtResource("10_jvc1v")]
 position = Vector2(496, 248)
 
-[node name="JumpToken" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken" parent="." unique_id=1503032708 instance=ExtResource("11_p7asw")]
 position = Vector2(904, 232)
 
-[node name="JumpToken2" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken2" parent="." unique_id=1072511318 instance=ExtResource("11_p7asw")]
 position = Vector2(888, 232)
 
-[node name="JumpToken3" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken3" parent="." unique_id=1391815378 instance=ExtResource("11_p7asw")]
 position = Vector2(872, 232)
 
-[node name="JumpToken4" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken4" parent="." unique_id=346219998 instance=ExtResource("11_p7asw")]
 position = Vector2(856, 232)
 
-[node name="JumpToken5" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken5" parent="." unique_id=848192454 instance=ExtResource("11_p7asw")]
 position = Vector2(840, 232)
 
-[node name="JumpToken6" parent="." instance=ExtResource("11_p7asw")]
+[node name="JumpToken6" parent="." unique_id=501984103 instance=ExtResource("11_p7asw")]
 position = Vector2(824, 232)
+
+[node name="Player" parent="." unique_id=848653976 instance=ExtResource("9_rfr00")]
+position = Vector2(552, -136)
+
+[connection signal="body_entered" from="TileMap/FanSmall" to="TileMap/FanSmall" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/FanSmall" to="TileMap/FanSmall" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21604" to="TileMap/@Area2D@21604" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21604" to="TileMap/@Area2D@21604" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21605" to="TileMap/@Area2D@21605" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21605" to="TileMap/@Area2D@21605" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21606" to="TileMap/@Area2D@21606" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21606" to="TileMap/@Area2D@21606" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21607" to="TileMap/@Area2D@21607" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21607" to="TileMap/@Area2D@21607" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21608" to="TileMap/@Area2D@21608" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21608" to="TileMap/@Area2D@21608" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21609" to="TileMap/@Area2D@21609" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21609" to="TileMap/@Area2D@21609" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21610" to="TileMap/@Area2D@21610" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21610" to="TileMap/@Area2D@21610" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21611" to="TileMap/@Area2D@21611" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21611" to="TileMap/@Area2D@21611" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/@Area2D@21612" to="TileMap/@Area2D@21612" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMap/@Area2D@21612" to="TileMap/@Area2D@21612" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMap/InteractivePlant" to="TileMap/InteractivePlant" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21613" to="TileMap/@Area2D@21613" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21614" to="TileMap/@Area2D@21614" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21615" to="TileMap/@Area2D@21615" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21616" to="TileMap/@Area2D@21616" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21617" to="TileMap/@Area2D@21617" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21618" to="TileMap/@Area2D@21618" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21619" to="TileMap/@Area2D@21619" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21620" to="TileMap/@Area2D@21620" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21621" to="TileMap/@Area2D@21621" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21622" to="TileMap/@Area2D@21622" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21623" to="TileMap/@Area2D@21623" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21624" to="TileMap/@Area2D@21624" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21625" to="TileMap/@Area2D@21625" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21626" to="TileMap/@Area2D@21626" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21627" to="TileMap/@Area2D@21627" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21628" to="TileMap/@Area2D@21628" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21629" to="TileMap/@Area2D@21629" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21630" to="TileMap/@Area2D@21630" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21631" to="TileMap/@Area2D@21631" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21632" to="TileMap/@Area2D@21632" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21633" to="TileMap/@Area2D@21633" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21634" to="TileMap/@Area2D@21634" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21635" to="TileMap/@Area2D@21635" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21636" to="TileMap/@Area2D@21636" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21637" to="TileMap/@Area2D@21637" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21638" to="TileMap/@Area2D@21638" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21639" to="TileMap/@Area2D@21639" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21640" to="TileMap/@Area2D@21640" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21641" to="TileMap/@Area2D@21641" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21642" to="TileMap/@Area2D@21642" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21643" to="TileMap/@Area2D@21643" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21644" to="TileMap/@Area2D@21644" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21645" to="TileMap/@Area2D@21645" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21646" to="TileMap/@Area2D@21646" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21647" to="TileMap/@Area2D@21647" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21648" to="TileMap/@Area2D@21648" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21649" to="TileMap/@Area2D@21649" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21650" to="TileMap/@Area2D@21650" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21651" to="TileMap/@Area2D@21651" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21652" to="TileMap/@Area2D@21652" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21653" to="TileMap/@Area2D@21653" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21654" to="TileMap/@Area2D@21654" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21655" to="TileMap/@Area2D@21655" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21656" to="TileMap/@Area2D@21656" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21657" to="TileMap/@Area2D@21657" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21658" to="TileMap/@Area2D@21658" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21659" to="TileMap/@Area2D@21659" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21660" to="TileMap/@Area2D@21660" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21661" to="TileMap/@Area2D@21661" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21662" to="TileMap/@Area2D@21662" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21663" to="TileMap/@Area2D@21663" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMap/@Area2D@21664" to="TileMap/@Area2D@21664" method="_on_body_entered"]

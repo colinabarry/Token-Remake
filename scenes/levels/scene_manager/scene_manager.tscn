@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckxkdibxqwbh4"]
+[gd_scene format=3 uid="uid://ckxkdibxqwbh4"]
 
-[ext_resource type="Script" path="res://scenes/levels/scene_manager/scene_manager.gd" id="1_xrtdj"]
+[ext_resource type="Script" uid="uid://dw1j10w25p7nb" path="res://scenes/levels/scene_manager/scene_manager.gd" id="1_xrtdj"]
 [ext_resource type="PackedScene" uid="uid://b874xebdbapxk" path="res://scenes/actors/characters/player/player.tscn" id="2_mnp1d"]
 [ext_resource type="Material" uid="uid://ce10223yltscx" path="res://shaders/blur/blur_material.tres" id="3_674y0"]
-[ext_resource type="Script" path="res://scripts/crt_layer.gd" id="3_fp0pe"]
+[ext_resource type="Script" uid="uid://c172ppx0caew8" path="res://scripts/crt_layer.gd" id="3_fp0pe"]
 [ext_resource type="Material" uid="uid://bvwhh6d4lrqtd" path="res://shaders/crt_simple/crt_simple_material.tres" id="3_vwdhk"]
+[ext_resource type="Texture2D" uid="uid://3bqcg0nawi5k" path="res://assets/textures/monochrome_tilemap_transparent_packed.png" id="6_2aeqx"]
+[ext_resource type="Script" uid="uid://ciav5x28uv24l" path="res://scenes/user_interfaces/ui_layer/ui_layer.gd" id="6_eb3wr"]
+[ext_resource type="FontFile" uid="uid://bdmerj7lu25r3" path="res://assets/fonts/m3x6.ttf" id="8_3ns0h"]
 
 [sub_resource type="Animation" id="Animation_r8i88"]
 length = 0.001
@@ -54,7 +57,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.1, 200, 601, -0.286722, -7, 0.25, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, 200, 543, -0.286722, -7, 0.25, 0),
 "times": PackedFloat32Array(0, 0.5)
 }
 tracks/1/type = "bezier"
@@ -65,7 +68,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.2, 178, 351, -0.286722, -4, 0.25, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.2, 178, 310, -0.286722, -4, 0.25, 0),
 "times": PackedFloat32Array(0, 0.5)
 }
 tracks/2/type = "value"
@@ -83,11 +86,11 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_i42cm"]
 _data = {
-"RESET": SubResource("Animation_r8i88"),
-"transition": SubResource("Animation_8c053")
+&"RESET": SubResource("Animation_r8i88"),
+&"transition": SubResource("Animation_8c053")
 }
 
-[node name="SceneManager" type="CanvasLayer" node_paths=PackedStringArray("animation_player", "player", "level_layer", "blur_layer", "crt_layer")]
+[node name="SceneManager" type="CanvasLayer" unique_id=381475607 node_paths=PackedStringArray("animation_player", "player", "level_layer", "blur_layer", "crt_layer")]
 script = ExtResource("1_xrtdj")
 animation_player = NodePath("AnimationPlayer")
 player = NodePath("PlayerLayer/Player")
@@ -96,35 +99,52 @@ blur_layer = NodePath("BlurLayer")
 crt_layer = NodePath("CRTLayer")
 levels = PackedStringArray("res://scenes/levels/level_01/level_01.tscn", "res://scenes/levels/test_bed/test_bed.tscn")
 
-[node name="PlayerLayer" type="CanvasLayer" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1554660793]
+visible = false
+z_index = -1000
+z_as_relative = false
+custom_minimum_size = Vector2(543, 310)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 566.0
+offset_top = -443.0
+offset_right = 1109.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerLayer" type="CanvasLayer" parent="." unique_id=1768437265]
 layer = 5
 follow_viewport_enabled = true
 
-[node name="Player" parent="PlayerLayer" instance=ExtResource("2_mnp1d")]
-z_index = 10
+[node name="Player" parent="PlayerLayer" unique_id=339627664 instance=ExtResource("2_mnp1d")]
+z_index = 50
+z_as_relative = false
 position = Vector2(837, -287)
 max_walk_speed = 190.0
 default_jump_tokens = 0
 
-[node name="TransitionContainer" type="CenterContainer" parent="PlayerLayer/Player"]
+[node name="TransitionContainer" type="CenterContainer" parent="PlayerLayer/Player" unique_id=425949630]
+z_as_relative = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -156.0
-offset_right = 273.0
-offset_bottom = 144.0
+offset_left = -266.5
+offset_top = -150.0
+offset_right = 266.5
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TransitionRect" type="ColorRect" parent="PlayerLayer/Player/TransitionContainer"]
-z_index = -10
+[node name="TransitionRect" type="ColorRect" parent="PlayerLayer/Player/TransitionContainer" unique_id=736374171]
+z_as_relative = false
 layout_mode = 2
 color = Color(0.160784, 0, 0.2, 1)
 
-[node name="TextureRect" type="TextureRect" parent="PlayerLayer/Player"]
+[node name="TextureRect" type="TextureRect" parent="PlayerLayer/Player" unique_id=64806217]
 visible = false
 z_index = 1000
 texture_filter = 1
@@ -135,15 +155,15 @@ offset_bottom = 11.0
 expand_mode = 5
 stretch_mode = 2
 
-[node name="LevelLayer" type="CanvasLayer" parent="."]
+[node name="LevelLayer" type="CanvasLayer" parent="." unique_id=1708132383]
 follow_viewport_enabled = true
 
-[node name="BlurLayer" type="CanvasLayer" parent="."]
+[node name="BlurLayer" type="CanvasLayer" parent="." unique_id=61517131]
 layer = 10
 visible = false
 script = ExtResource("3_fp0pe")
 
-[node name="Blur" type="ColorRect" parent="BlurLayer"]
+[node name="Blur" type="ColorRect" parent="BlurLayer" unique_id=707431250]
 visible = false
 material = ExtResource("3_674y0")
 anchors_preset = 15
@@ -152,12 +172,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CRTLayer" type="CanvasLayer" parent="."]
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=937694032]
 layer = 20
 visible = false
 script = ExtResource("3_fp0pe")
 
-[node name="CRT" type="ColorRect" parent="CRTLayer"]
+[node name="CRT" type="ColorRect" parent="CRTLayer" unique_id=1196176924]
 material = ExtResource("3_vwdhk")
 anchors_preset = 15
 anchor_right = 1.0
@@ -165,7 +185,48 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_i42cm")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1542243845]
+libraries/ = SubResource("AnimationLibrary_i42cm")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1694161008 node_paths=PackedStringArray("player")]
+script = ExtResource("6_eb3wr")
+player = NodePath("../PlayerLayer/Player")
+
+[node name="MarginContainer" type="MarginContainer" parent="UILayer" unique_id=1186719701]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/MarginContainer" unique_id=193275569]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="UILayer/MarginContainer/HBoxContainer" unique_id=583936751]
+modulate = Color(1, 1, 0.407843, 1)
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="UILayer/MarginContainer/HBoxContainer/CenterContainer" unique_id=208678107]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="SubViewport" type="SubViewport" parent="UILayer/MarginContainer/HBoxContainer/CenterContainer/SubViewportContainer" unique_id=1315177550]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(8, 8)
+render_target_update_mode = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="UILayer/MarginContainer/HBoxContainer/CenterContainer/SubViewportContainer/SubViewport" unique_id=2068659032]
+position = Vector2(4, 4)
+texture = ExtResource("6_2aeqx")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="TokenLabel" type="Label" parent="UILayer/MarginContainer/HBoxContainer" unique_id=652083918]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 3
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_3ns0h")
+theme_override_font_sizes/font_size = 32
+text = "0"

@@ -14,6 +14,7 @@ region_enabled = true
 region_rect = Rect2(32, 96, 16, 16)
 
 [node name="DamageComponent" parent="." instance=ExtResource("2_57v5i")]
+collision_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageComponent"]
 position = Vector2(0, 8)

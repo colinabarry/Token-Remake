@@ -113,6 +113,7 @@ func fall(fall_acceleration := gravity) -> void:
 
 
 func die() -> void:
+	coin_purse.num_jump_tokens = default_jump_tokens
 	died.emit()
 
 

@@ -15,7 +15,7 @@ radius = 4.0
 height = 10.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wh11t"]
-radius = 12.0
+radius = 8.0
 
 [sub_resource type="Animation" id="Animation_rxerw"]
 resource_name = "FallState"
@@ -206,7 +206,7 @@ debug_color = Color(0, 0.6, 0.701961, 0.215686)
 
 [node name="Sprite" type="Sprite2D" parent="SpriteOrigin"]
 modulate = Color(0.368627, 0.780392, 1, 1)
-z_index = 10
+z_index = 50
 z_as_relative = false
 texture = ExtResource("5_iwkll")
 hframes = 7
@@ -233,6 +233,7 @@ libraries = {
 }
 
 [node name="HealthComponent" parent="." instance=ExtResource("4_3151j")]
+collision_layer = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent"]
 position = Vector2(0, 3)
@@ -240,7 +241,7 @@ shape = SubResource("CircleShape2D_xoshs")
 debug_color = Color(0, 0.615686, 0, 0.215686)
 
 [node name="DamageComponent" parent="." instance=ExtResource("6_exyqv")]
-priority = 10.0
+priority = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageComponent"]
 position = Vector2(0, 9)
